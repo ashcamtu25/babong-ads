@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BABONG — EE Launch DM Report · 18/07/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base:       #1a110d;
+    --bg-card:       #241710;
+    --bg-card-hover: #362117;
+    --bg-muted:      #402E2A;
+    --text-primary:  #E2DCD0;
+    --text-secondary:#c4bdb5;
+    --text-muted:    #9e9089;
+    --accent:        #E2DCD0;
+    --accent-bright: #EEEAE3;
+    --positive:      #7fb98a;
+    --negative:      #c97b6e;
+    --warning:       #c9a96e;
+    --border:        #402E2A;
+    --border-light:  #4d3832;
+    --gold:          #C16836;
+    --font-display:  'Cormorant Garamond', serif;
+    --font-body:     'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); font-size: 15px; line-height: 1.65; min-height: 100vh; }
+
+  .header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 20px 36px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 12px; }
+  .header-left { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .logo { font-family: var(--font-display); font-size: 28px; font-weight: 500; letter-spacing: 0.15em; color: var(--accent-bright); }
+  .header-subtitle { font-size: 13px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 3px; letter-spacing: 0.06em; font-weight: 500; }
+  .badge-mcp { background: rgba(127,185,138,0.15); color: var(--positive); border: 1px solid rgba(127,185,138,0.3); }
+  .badge-note { background: rgba(201,169,110,0.12); color: var(--warning); border: 1px solid rgba(201,169,110,0.3); }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 0 36px 40px; }
+  .section-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--accent-bright); letter-spacing: 0.06em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); scroll-margin-top: 130px; }
+
+  .tip { position: relative; display: inline-block; cursor: help; border-bottom: 1px dashed var(--text-muted); }
+  .tip::after {
+    content: attr(data-tip);
+    position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    background: #1a110d; color: var(--text-primary); padding: 8px 12px; border-radius: 5px;
+    font-size: 12px; line-height: 1.5; white-space: normal; max-width: 280px;
+    opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 999;
+    border: 1px solid var(--border-light); font-weight: 400; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .tip:hover::after { opacity: 1; }
+
+  .subnav { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid var(--border); background: var(--bg-card); padding: 10px 36px; position: sticky; top: 78px; z-index: 90; }
+  .subnav a { padding: 8px 14px; color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; border-radius: 4px; transition: all .2s; }
+  .subnav a:hover { color: var(--text-primary); background: var(--bg-muted); }
+
+  .exec-summary { background: var(--bg-card); border: 1px solid var(--border-light); border-left: 3px solid var(--gold); padding: 26px 32px; border-radius: 6px; margin-bottom: 28px; }
+  .exec-summary h2 { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .exec-block-body { color: var(--text-secondary); font-size: 15px; line-height: 1.85; }
+  .exec-block-body strong { color: var(--text-primary); }
+  .exec-block-body div { margin-bottom: 8px; }
+  .exec-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 18px; }
+  .exec-mini { background: var(--bg-muted); border-radius: 5px; padding: 14px 16px; }
+  .exec-mini-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+  .exec-mini-val { font-family: var(--font-display); font-size: 24px; color: var(--accent-bright); line-height: 1; }
+  .exec-mini-note { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .exec-mini-note.good { color: var(--positive); }
+  .exec-mini-note.warn { color: var(--warning); }
+
+  .note-box { background: rgba(201,169,110,0.07); border: 1px solid rgba(201,169,110,0.22); border-radius: 4px; padding: 12px 16px; margin-bottom: 24px; font-size: 13px; color: var(--warning); line-height: 1.65; }
+
+  .bm-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; margin-bottom: 28px; }
+  .bm-title { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 600; }
+  .bm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bm-table th { text-align: left; padding: 8px 12px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid var(--border); }
+  .bm-table td { padding: 9px 12px; border-bottom: 1px solid rgba(64,46,42,0.25); color: var(--text-secondary); vertical-align: middle; }
+  .bm-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .bm-src { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; }
+  .kpi-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .kpi-value { font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--accent-bright); line-height: 1; margin-bottom: 4px; }
+  .kpi-sub { font-size: 12.5px; color: var(--text-muted); }
+  .kpi-vs { font-size: 12.5px; margin-top: 6px; font-weight: 600; }
+  .vs-good { color: var(--positive); } .vs-warn { color: var(--warning); } .vs-bad { color: var(--negative); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 8px; border-radius: 6px; border: 1px solid var(--border); }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--bg-card); }
+  table.data thead tr { border-bottom: 1px solid var(--border-light); }
+  table.data th { text-align: left; padding: 11px 13px; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  table.data td { padding: 11px 13px; border-bottom: 1px solid rgba(64,46,42,0.35); color: var(--text-secondary); vertical-align: middle; white-space: nowrap; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data tr:hover td { background: rgba(54,33,23,0.35); }
+  .td-name { color: var(--text-primary); font-weight: 500; white-space: normal !important; }
+  .td-name small { display: block; font-weight: 400; color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+  .thumb { width: 34px; height: 34px; border-radius: 5px; object-fit: cover; vertical-align: middle; margin-right: 8px; border: 1px solid var(--border-light); }
+  .status-active { color: var(--positive); font-size: 12.5px; }
+  .status-paused { color: var(--text-muted); font-size: 12.5px; }
+  .vb { font-size: 12.5px; font-weight: 500; padding: 3px 9px; border-radius: 3px; white-space: nowrap; }
+  .vb-great { background: rgba(127,185,138,0.15); color: var(--positive); }
+  .vb-ok    { background: rgba(201,169,110,0.15); color: var(--warning); }
+  .vb-bad   { background: rgba(201,123,110,0.15); color: var(--negative); }
+  .winner-row td { background: rgba(127,185,138,0.05) !important; }
+  .waste-row td { background: rgba(201,123,110,0.05) !important; }
+
+  .conclusion { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 24px; margin-bottom: 28px; font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+  .conclusion strong { color: var(--text-primary); }
+
+  .reco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .reco-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; }
+  .reco-num { font-family: var(--font-display); font-size: 36px; color: rgba(193,104,54,0.25); font-weight: 300; line-height: 1; margin-bottom: 8px; }
+  .reco-title { color: var(--text-primary); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+  .reco-body { color: var(--text-secondary); font-size: 13.5px; line-height: 1.75; }
+  .reco-impact { margin-top: 12px; font-size: 12.5px; font-weight: 600; letter-spacing: .03em; }
+  .impact-high { color: var(--positive); }
+  .impact-med  { color: var(--warning); }
+
+  .footer { text-align: center; padding: 28px; color: var(--text-muted); font-size: 12.5px; letter-spacing: 0.05em; border-top: 1px solid var(--border); margin-top: 10px; }
+
+  @media (max-width: 1000px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .reco-grid, .exec-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px 24px; }
+    .header, .subnav { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">BABONG</div>
+    <div class="header-subtitle">EE Launch – DM · Warm Audience · 02/07 – 12/07/2026</div>
+  </div>
+  <div class="header-right">
+    <span class="badge badge-mcp">Nguồn: Meta Ads MCP + CSV Export đối chiếu</span>
+  </div>
+</div>
+
+<div class="subnav">
+  <a href="#exec">Tóm tắt</a>
+  <a href="#benchmark">Benchmark</a>
+  <a href="#overview">Tổng quan</a>
+  <a href="#fatigue">Xu hướng &amp; Fatigue</a>
+  <a href="#adsets">Ad Set</a>
+  <a href="#placement">Vị trí đặt</a>
+  <a href="#demo">Độ tuổi &amp; Giới tính</a>
+  <a href="#creatives">Creative</a>
+  <a href="#reco">Khuyến nghị</a>
+</div>
+
+<div class="container">
+
+  <div class="note-box">
+    <strong>Ghi chú phạm vi:</strong> Báo cáo tập trung riêng vào campaign nhắn tin (Click-to-Message) <strong>EE Launch – DM</strong> (nhẫn EDGE &amp; EASE), chạy trên tập khách hàng Warm Audience. Không gộp vào <em>BABONG_Ads_Dashboard_June2026_v3.html</em> (dashboard Awareness/Reach chính) theo đúng quy tắc cập nhật dashboard hiện có. Số liệu đối chiếu giữa Meta Ads MCP và file CSV export trực tiếp từ Ads Manager — khớp 100% ở mọi chỉ số tổng.
+  </div>
+
+  <h2 class="section-title" id="exec">Tóm Tắt Điều Hành</h2>
+  <div class="exec-summary">
+    <h2>02/07 – 12/07/2026</h2>
+    <div class="exec-block-body">
+      <div>▸ EE Launch – DM đã xuất hiện trước <strong>21,534 người</strong> trong tập khách hàng ấm (Warm Audience).</div>
+      <div>▸ Chi <strong>₫2,715,877</strong>, mang về <strong>75 cuộc trò chuyện nhắn tin mới</strong> — bình quân <strong>₫36,212</strong> cho mỗi khách bắt đầu nhắn tin.</div>
+      <div>▸ Hiệu suất đang giảm theo tuần: CTR giảm <strong>16%</strong> và chi phí/tin nhắn tăng <strong>36%</strong> chỉ trong 1 tuần (29/06–05/07 so với 06/07–12/07) — dấu hiệu bão hòa audience cần theo dõi.</div>
+      <div>▸ Phát hiện lớn nhất từ phân tích vị trí đặt chi tiết: <strong>Facebook Reels rẻ hơn 6 lần Instagram Stories</strong> (₫16,272 so với ₫98,257 mỗi tin nhắn) — cùng một creative, chênh lệch hiệu quả rất lớn theo vị trí.</div>
+      <div>▸ Theo độ tuổi: nhóm <strong>45-54 tuổi hiệu quả nhất</strong> (₫15,287/tin nhắn) nhưng chỉ nhận 7.9% ngân sách, trong khi nhóm 25-34 chiếm gần một nửa ngân sách (48.6%) lại có chi phí/tin nhắn đắt gấp 3.5 lần.</div>
+    </div>
+    <div class="exec-grid">
+      <div class="exec-mini"><div class="exec-mini-label">Tổng chi tiêu</div><div class="exec-mini-val">₫2.72M</div><div class="exec-mini-note">21,534 reach · 41,318 impressions</div></div>
+      <div class="exec-mini"><div class="exec-mini-label">Tin nhắn mới</div><div class="exec-mini-val">75</div><div class="exec-mini-note good">CPR ₫36,212</div></div>
+      <div class="exec-mini"><div class="exec-mini-label">Vị trí tốt nhất</div><div class="exec-mini-val">FB Reels</div><div class="exec-mini-note good">₫16,272/tin nhắn</div></div>
+      <div class="exec-mini"><div class="exec-mini-label">Độ tuổi hiệu quả nhất</div><div class="exec-mini-val">45-54</div><div class="exec-mini-note good">₫15,287/tin nhắn</div></div>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="benchmark">Benchmark So Sánh</h2>
+  <div class="bm-wrap">
+    <div class="bm-title">Benchmark nội bộ — Vietnam Luxury Jewelry (Phase 1, đã thiết lập cho BABONG)</div>
+    <div class="table-wrap">
+      <table class="bm-table">
+        <thead><tr><th>Chỉ số</th><th>Tốt</th><th>Cảnh báo</th><th>Kém</th><th>EE Launch – DM</th></tr></thead>
+        <tbody>
+          <tr><td class="tip" data-tip="Chi phí để hiển thị quảng cáo 1,000 lần">CPM</td><td>&lt; ₫70K</td><td>₫70K–180K</td><td>&gt; ₫180K</td><td><span class="vb vb-great">₫65,731 — Tốt</span></td></tr>
+          <tr><td class="tip" data-tip="Chi phí trung bình mỗi lượt click">CPC</td><td>&lt; ₫5K</td><td>₫5K–30K</td><td>&gt; ₫30K</td><td><span class="vb vb-great">₫3,158 — Tốt</span></td></tr>
+          <tr><td class="tip" data-tip="Tỷ lệ người thấy quảng cáo rồi bấm vào">CTR</td><td>&gt; 2.5%</td><td>0.8–2.5%</td><td>&lt; 0.8%</td><td><span class="vb vb-ok">2.08% — Cận benchmark</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bm-src">Đối chiếu quốc tế (Meta Ads Benchmark 2026, ngành Jewelry &amp; Accessories, mang tính tham khảo do chưa có số liệu riêng cho Việt Nam): CPM trung vị ngành thương mại điện tử ~$13.48, CTR trung vị ~2.19%, CPC trung bình ~$1.72. Lưu ý: CTR/CPC của campaign này thuộc tối ưu hoá Tin nhắn (REPLIES), không phải Link Click, nên chỉ số quan trọng nhất thực chất là <strong>Chi phí/tin nhắn (CPR)</strong> — hiện chưa có benchmark ngành công khai cho chỉ số này, nên dùng xu hướng nội bộ theo tuần và theo vị trí đặt để đánh giá.</div>
+  </div>
+
+  <h2 class="section-title" id="overview">Tổng Quan Campaign</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Chi tiêu</div><div class="kpi-value">₫2.72M</div><div class="kpi-sub">Reach 21,534 · Impressions 41,318</div></div>
+    <div class="kpi-card"><div class="kpi-label">CPM</div><div class="kpi-value">₫65,731</div><div class="kpi-sub">Frequency 1.92</div><div class="kpi-vs vs-good">Tốt so với benchmark</div></div>
+    <div class="kpi-card"><div class="kpi-label">CTR / CPC</div><div class="kpi-value">2.08%</div><div class="kpi-sub">CPC ₫3,158 · 860 clicks</div><div class="kpi-vs vs-warn">CTR cận benchmark</div></div>
+    <div class="kpi-card"><div class="kpi-label">Tin nhắn mới</div><div class="kpi-value">75</div><div class="kpi-sub">CPR ₫36,212 / tin nhắn</div></div>
+  </div>
+  <div class="conclusion">
+    <strong>Nhận xét:</strong> CPM và CPC của EE Launch đều tốt hơn benchmark nội bộ, nghĩa là chi phí tiếp cận và chi phí click không phải vấn đề. Cơ hội tối ưu lớn nhất nằm ở việc phân bổ lại ngân sách theo vị trí đặt và độ tuổi (xem 2 mục bên dưới) — đều là những thay đổi có thể thực hiện ngay trong Ads Manager mà không cần tăng ngân sách tổng thể.
+  </div>
+
+  <h2 class="section-title" id="fatigue">Xu Hướng Theo Tuần</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Tuần</th><th>Chi tiêu</th><th>CTR</th><th>CPM</th><th>Frequency</th><th>Kết quả</th><th>CPR</th><th>Thay đổi CPR</th></tr></thead>
+      <tbody>
+        <tr><td>29/06 – 05/07</td><td>₫696,420</td><td>2.37%</td><td>₫68,343</td><td>1.63</td><td>24</td><td>₫29,018</td><td>—</td></tr>
+        <tr class="waste-row"><td>06/07 – 12/07</td><td>₫2,019,455</td><td>1.99%</td><td>₫64,882</td><td>1.70</td><td>51</td><td>₫39,597</td><td><span class="vb vb-bad">+36%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <strong>Đọc dữ liệu:</strong> Từ tuần 1 sang tuần 2, CTR giảm 16% trong khi chi phí/tin nhắn tăng 36% — dấu hiệu bão hòa audience điển hình khi frequency tiến gần 1.7–2.0. Nên chuẩn bị creative mới hoặc điều chỉnh phân bổ ngân sách (xem mục Vị trí đặt và Độ tuổi bên dưới) trước khi xu hướng này tiếp diễn sang các tuần kế tiếp.
+  </div>
+
+  <h2 class="section-title" id="adsets">Hiệu Suất Theo Ad Set</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Ad Set</th><th>Trạng thái</th><th>Chi tiêu</th><th>Impressions</th><th>CTR</th><th>CPM</th><th>Frequency</th><th>Kết quả</th><th>CPR</th><th>Đánh giá</th></tr></thead>
+      <tbody>
+        <tr class="winner-row"><td class="td-name">Boost Hot Aud - EE</td><td><span class="status-active">● Active</span></td><td>₫820,854</td><td>13,230</td><td>2.26%</td><td>₫62,045</td><td>1.68</td><td>34</td><td>₫24,143</td><td><span class="vb vb-great">Tốt nhất — nên scale</span></td></tr>
+        <tr><td class="td-name">Boost Cold Aud - EE – Copy</td><td><span class="status-active">● Active</span></td><td>₫453,379</td><td>7,947</td><td>1.96%</td><td>₫57,050</td><td>1.29</td><td>13</td><td>₫34,875</td><td><span class="vb vb-ok">Khá</span></td></tr>
+        <tr><td class="td-name">Hot Aud - EE</td><td><span class="status-active">● Active</span></td><td>₫869,663</td><td>10,346</td><td>2.24%</td><td>₫84,058</td><td>2.07</td><td>18</td><td>₫48,315</td><td><span class="vb vb-ok">CPM cao — cần theo dõi</span></td></tr>
+        <tr class="waste-row"><td class="td-name">Warm Aud - EE</td><td><span class="status-active">● Active</span></td><td>₫571,981</td><td>9,795</td><td>1.77%</td><td>₫58,395</td><td>1.32</td><td>10</td><td>₫57,198</td><td><span class="vb vb-bad">Yếu nhất — giảm ngân sách</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <strong>Nhận xét:</strong> Trớ trêu là ad set tên "Warm Aud - EE" — đúng nghĩa nhất với tên chiến dịch "Warm Audience" — lại là ad set yếu nhất, với CPR cao gấp 2.4 lần ad set tốt nhất ("Boost Hot Aud - EE", nhắm vào người đã tương tác gần đây). "Hot Aud - EE" có CPM cao nhất (₫84,058) dù CTR tốt — chi phí đấu giá đang bị đẩy lên, có thể do audience trùng lặp với "Boost Hot Aud - EE".
+  </div>
+
+  <h2 class="section-title" id="placement">Hiệu Suất Theo Từng Vị Trí Đặt</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Vị trí đặt</th><th>Chi tiêu</th><th>% Ngân sách</th><th>Impressions</th><th>CTR</th><th>CPM</th><th>Kết quả</th><th>CPR</th><th>Đánh giá</th></tr></thead>
+      <tbody>
+        <tr class="winner-row"><td class="td-name">Facebook Reels</td><td>₫341,717</td><td>12.6%</td><td>6,527</td><td>2.04%</td><td>₫52,354</td><td>21</td><td>₫16,272</td><td><span class="vb vb-great">Tốt nhất — tăng ngân sách</span></td></tr>
+        <tr><td class="td-name">Feed (Facebook + Instagram)</td><td>₫1,520,782</td><td>56.0%</td><td>20,120</td><td>2.36%</td><td>₫75,586</td><td>39</td><td>₫38,994</td><td><span class="vb vb-ok">Chủ lực ngân sách, hiệu quả trung bình</span></td></tr>
+        <tr><td class="td-name">Instagram Reels</td><td>₫301,921</td><td>11.1%</td><td>5,487</td><td>1.26%</td><td>₫55,025</td><td>7</td><td>₫43,132</td><td><span class="vb vb-ok">CTR thấp nhất — cần creative riêng cho Reels</span></td></tr>
+        <tr><td class="td-name">In-stream Video</td><td>₫227,800</td><td>8.4%</td><td>3,959</td><td>1.94%</td><td>₫57,540</td><td>5</td><td>₫45,560</td><td><span class="vb vb-ok">Khá, khối lượng nhỏ</span></td></tr>
+        <tr class="waste-row"><td class="td-name">Instagram Stories</td><td>₫294,771</td><td>10.9%</td><td>5,021</td><td>1.93%</td><td>₫58,708</td><td>3</td><td>₫98,257</td><td><span class="vb vb-bad">Đắt nhất — cân nhắc giảm/tắt</span></td></tr>
+        <tr class="waste-row"><td class="td-name">Facebook Profile Feed</td><td>₫28,562</td><td>1.1%</td><td>184</td><td>4.89%</td><td>₫155,228</td><td>0</td><td>—</td><td><span class="vb vb-bad">CPM rất cao, 0 tin nhắn</span></td></tr>
+        <tr><td class="td-name">Instagram Explore</td><td>₫324</td><td>0.01%</td><td>20</td><td>0.00%</td><td>₫16,200</td><td>0</td><td>—</td><td><span class="vb vb-ok">Không đáng kể</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <strong>Phát hiện quan trọng nhất:</strong> Khi bóc tách sâu hơn thay vì chỉ nhìn Facebook/Instagram gộp, chênh lệch hiệu quả giữa các vị trí đặt lớn hơn nhiều so với dự đoán. <strong>Facebook Reels rẻ hơn 6 lần Instagram Stories</strong> (₫16,272 so với ₫98,257/tin nhắn) dù cùng chạy chung creative. Vị trí "Feed" (Facebook + Instagram gộp) đang chiếm 56% ngân sách nhưng chỉ đạt hiệu quả trung bình (₫38,994/tin nhắn) — cao hơn Facebook Reels tới 2.4 lần. Nếu dịch chuyển thêm ngân sách từ Instagram Stories/Facebook Profile Feed sang Facebook Reels, chi phí/tin nhắn trung bình toàn campaign có thể giảm đáng kể mà không cần tăng chi tiêu.
+  </div>
+
+  <h2 class="section-title" id="demo">Hiệu Suất Theo Độ Tuổi &amp; Giới Tính</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Độ tuổi</th><th>Chi tiêu</th><th>% Ngân sách</th><th>CTR</th><th>CPM</th><th>Kết quả</th><th>CPR</th><th>Đánh giá</th></tr></thead>
+      <tbody>
+        <tr class="winner-row"><td class="td-name">45-54</td><td>₫214,020</td><td>7.9%</td><td>3.17%</td><td>₫107,764</td><td>14</td><td>₫15,287</td><td><span class="vb vb-great">Hiệu quả nhất — đang thiếu ngân sách</span></td></tr>
+        <tr><td class="td-name">35-44</td><td>₫717,668</td><td>26.4%</td><td>2.57%</td><td>₫86,570</td><td>25</td><td>₫28,707</td><td><span class="vb vb-great">Tốt, khối lượng lớn</span></td></tr>
+        <tr><td class="td-name">65+</td><td>₫94,095</td><td>3.5%</td><td>2.97%</td><td>₫68,135</td><td>3</td><td>₫31,365</td><td><span class="vb vb-ok">Khá, mẫu nhỏ</span></td></tr>
+        <tr><td class="td-name">18-24</td><td>₫309,305</td><td>11.4%</td><td>1.68%</td><td>₫48,972</td><td>7</td><td>₫44,186</td><td><span class="vb vb-ok">CTR thấp nhất</span></td></tr>
+        <tr class="waste-row"><td class="td-name">25-34</td><td>₫1,319,944</td><td>48.6%</td><td>1.88%</td><td>₫58,576</td><td>25</td><td>₫52,798</td><td><span class="vb vb-bad">Gần nửa ngân sách nhưng đắt thứ 2</span></td></tr>
+        <tr class="waste-row"><td class="td-name">55-64</td><td>₫60,807</td><td>2.2%</td><td>1.61%</td><td>₫75,163</td><td>1</td><td>₫60,807</td><td><span class="vb vb-bad">Kém hiệu quả nhất</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Giới tính</th><th>Chi tiêu</th><th>% Ngân sách</th><th>CTR</th><th>CPM</th><th>Kết quả</th><th>CPR</th></tr></thead>
+      <tbody>
+        <tr><td class="td-name">Nữ</td><td>₫1,862,302</td><td>68.6%</td><td>2.16%</td><td>₫75,879</td><td>52</td><td>₫35,814</td></tr>
+        <tr><td class="td-name">Nam</td><td>₫816,345</td><td>30.1%</td><td>1.98%</td><td>₫50,460</td><td>22</td><td>₫37,107</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <strong>Nhận xét độ tuổi:</strong> Nhóm <strong>45-54 tuổi</strong> là nhóm hiệu quả nhất toàn campaign (₫15,287/tin nhắn — rẻ hơn 3.5 lần so với nhóm 25-34) nhưng chỉ nhận 7.9% ngân sách. Ngược lại, <strong>25-34 tuổi</strong> chiếm gần một nửa ngân sách (48.6%) nhưng lại đắt thứ nhì (₫52,798/tin nhắn). Nhóm 35-44 cân bằng tốt nhất giữa khối lượng và chi phí, đáng để tăng thêm ngân sách. <strong>Nhận xét giới tính:</strong> Nữ giới hiệu quả hơn nam giới một chút (CPR thấp hơn 3.5%) và đang nhận ngân sách tương ứng hợp lý (68.6%) — chưa cần điều chỉnh mạnh, nhưng CPM của nam giới rẻ hơn đáng kể (₫50,460 so với ₫75,879), có thể còn dư địa test creative riêng cho nam.
+  </div>
+
+  <h2 class="section-title" id="creatives">Hiệu Suất Từng Creative / Ad</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Ad Set</th><th>Ad / Creative</th><th>Định dạng</th><th>Chi tiêu</th><th>Kết quả</th><th>CPR</th><th>Đánh giá</th></tr></thead>
+      <tbody>
+        <tr class="winner-row">
+          <td>Boost Hot Aud - EE</td>
+          <td class="td-name"><img class="thumb" src="https://scontent-sea1-1.xx.fbcdn.net/v/t15.5256-10/735304684_2234408133990656_9078015339003490925_n.jpg" onerror="this.style.display='none'">Set 7 <small>"Better together, but just as good apart"</small></td>
+          <td>Video</td><td>₫820,854</td><td>34</td><td>₫24,143</td><td><span class="vb vb-great">Tốt nhất — nhân bản thêm biến thể</span></td>
+        </tr>
+        <tr>
+          <td>Boost Cold Aud - EE – Copy</td>
+          <td class="td-name">Set 7 <small>cùng creative video, chạy song song ở ad set khác</small></td>
+          <td>Video</td><td>₫453,379</td><td>13</td><td>₫34,875</td><td><span class="vb vb-ok">Khá</span></td>
+        </tr>
+        <tr>
+          <td>Hot Aud - EE</td>
+          <td class="td-name">Set 1</td><td>Ảnh + carousel</td><td>₫493,838</td><td>9</td><td>₫54,871</td><td><span class="vb vb-ok">Chi nhiều nhất nhóm nhưng CPR kém</span></td>
+        </tr>
+        <tr>
+          <td>Hot Aud - EE</td>
+          <td class="td-name">Set 3</td><td>Ảnh + carousel</td><td>₫141,302</td><td>4</td><td>₫35,326</td><td><span class="vb vb-ok">Khá</span></td>
+        </tr>
+        <tr>
+          <td>Hot Aud - EE</td>
+          <td class="td-name">Set 4</td><td>Ảnh + carousel</td><td>₫110,388</td><td>4</td><td>₫27,597</td><td><span class="vb vb-great">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Hot Aud - EE</td>
+          <td class="td-name">Set 5</td><td>Ảnh + carousel</td><td>₫49,066</td><td>1</td><td>₫49,066</td><td><span class="vb vb-ok">Yếu, mẫu nhỏ</span></td>
+        </tr>
+        <tr>
+          <td>Warm Aud - EE</td>
+          <td class="td-name">Set 4</td><td>Ảnh + carousel</td><td>₫275,052</td><td>6</td><td>₫45,842</td><td><span class="vb vb-ok">Khá</span></td>
+        </tr>
+        <tr>
+          <td>Warm Aud - EE</td>
+          <td class="td-name">Set 3</td><td>Ảnh + carousel</td><td>₫170,600</td><td>4</td><td>₫42,650</td><td><span class="vb vb-ok">Khá</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <strong>Nhận xét creative:</strong> Creative <strong>video "Set 7" là creative duy nhất định dạng video</strong> trong toàn campaign và cũng là creative rẻ nhất (₫24,143/tin nhắn) — gấp đôi hiệu quả so với các ảnh/carousel tĩnh còn lại. Kết hợp với phát hiện ở mục Vị trí đặt (Facebook Reels vượt trội), khả năng cao chính creative video này đang được ưu tiên hiển thị ở Reels — nên tận dụng bằng cách tạo thêm biến thể video mới, đặc biệt để chạy riêng cho vị trí Reels.
+  </div>
+
+  <h2 class="section-title" id="reco">Khuyến Nghị Hành Động</h2>
+  <div class="reco-grid">
+    <div class="reco-card">
+      <div class="reco-num">01</div>
+      <div class="reco-title">Tăng ngân sách cho Facebook Reels</div>
+      <div class="reco-body">Vị trí hiệu quả nhất toàn campaign (₫16,272/tin nhắn) nhưng chỉ nhận 12.6% ngân sách. Ưu tiên đặt riêng ngân sách hoặc điều chỉnh placement để Reels nhận nhiều hiển thị hơn.</div>
+      <div class="reco-impact impact-high">Tác động: Cao — Vị trí đặt</div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">02</div>
+      <div class="reco-title">Giảm hoặc loại Instagram Stories &amp; Facebook Profile Feed</div>
+      <div class="reco-body">Instagram Stories đắt gấp 6 lần Facebook Reels (₫98,257/tin nhắn). Facebook Profile Feed tiêu ₫28,562 nhưng 0 tin nhắn, CPM ₫155,228. Cả hai nên được loại khỏi placement tự động ở lần tối ưu tiếp theo.</div>
+      <div class="reco-impact impact-high">Tác động: Cao — Vị trí đặt</div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">03</div>
+      <div class="reco-title">Nhân bản creative video "Set 7"</div>
+      <div class="reco-body">Creative video duy nhất đang mang lại kết quả rẻ nhất (₫24,143/tin nhắn). Nên tạo thêm 2–3 biến thể video tương tự, ưu tiên format dọc phù hợp Reels.</div>
+      <div class="reco-impact impact-high">Tác động: Cao — Creative</div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">04</div>
+      <div class="reco-title">Tái phân bổ ngân sách theo độ tuổi</div>
+      <div class="reco-body">Tăng ngân sách cho nhóm 35-44 và 45-54 (CPR rẻ nhất, lần lượt ₫28,707 và ₫15,287). Giảm tỷ trọng nhóm 25-34 (48.6% ngân sách nhưng CPR ₫52,798) và cân nhắc dừng nhóm 55-64 (chỉ 1 kết quả từ ₫60,807).</div>
+      <div class="reco-impact impact-high">Tác động: Cao — Audience</div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">05</div>
+      <div class="reco-title">Thử creative riêng cho nam giới</div>
+      <div class="reco-body">Nam giới có CPM rẻ hơn nữ 33% (₫50,460 so với ₫75,879) nhưng CPR cao hơn nhẹ — có thể do creative/copy hiện tại thiên về gu nữ. Test 1 creative riêng hướng đến nam để tận dụng CPM rẻ.</div>
+      <div class="reco-impact impact-med">Tác động: Trung bình — Creative/Audience</div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">06</div>
+      <div class="reco-title">Chuẩn bị creative mới trước khi frequency chạm 2.0</div>
+      <div class="reco-body">CTR đã giảm 16% và CPR tăng 36% chỉ sau 1 tuần khi frequency tiến từ 1.63 lên 1.70. Nên có sẵn creative thay thế (ưu tiên định dạng video) để tránh gián đoạn khi cần làm mới.</div>
+      <div class="reco-impact impact-high">Tác động: Cao — Creative/Audience</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    BABONG EE Launch DM Report · Tạo lúc 18/07/2026 · Nguồn dữ liệu: Meta Ads MCP (ads_get_ad_entities, breakdown platform_position) đối chiếu với CSV export "BABONG-Ads.csv" từ Ads Manager (khớp 100% ở các chỉ số tổng) · Toàn bộ số liệu ở mức tài khoản act_985927373711033
+  </div>
+
+</div>
+</body>
+</html>
